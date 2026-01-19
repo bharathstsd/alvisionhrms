@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-slate-50 px-4">
+
+  <div class="w-full max-w-md bg-white border rounded-lg shadow-sm p-6">
+
+    <!-- Title -->
+    <h2 class="text-xl font-semibold text-slate-800 text-center mb-1">
+      HRMS Login
+    </h2>
+    <p class="text-sm text-slate-500 text-center mb-6">
+      Sign in to access your dashboard
+    </p>
+
+    <!-- Messages -->
+    {% for message in messages %}
+      <div class="mb-4 text-sm text-red-700 bg-red-100 border border-red-200 rounded px-3 py-2">
+        {{ message }}
+      </div>
+    {% endfor %}
+
+    <!-- Login Form -->
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+
+      <div>
+        <label class="block text-sm text-slate-600 mb-1">Username</label>
+        <input
+          type="text"
+          name="username"
+          required
+          class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-slate-700"
+        >
+      </div>
+
+      <div>
+        <label class="block text-sm text-slate-600 mb-1">Password</label>
+        <input
+          type="password"
+          name="password"
+          required
+          class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-slate-700"
+        >
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-slate-900 text-white py-2 rounded-md hover:bg-slate-800 transition"
+      >
+        Login
+      </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="flex items-center my-6">
+      <div class="flex-1 border-t"></div>
+      <span class="px-3 text-xs text-slate-400">OR</span>
+      <div class="flex-1 border-t"></div>
+    </div>
+
+    <!-- Work Status Without Login -->
+    <a
+      href="{% url 'work_status' %}"
+      class="block text-center w-full border border-slate-300 text-slate-700 py-2 rounded-md hover:bg-slate-100 transition"
+    >
+      🚗 Mark Work Status (No Login)
+    </a>
+
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto">
+
+  <!-- Header -->
+  <div class="mb-6">
+    <h1 class="text-2xl font-semibold text-slate-800">
+      Management Dashboard
+    </h1>
+    <p class="text-sm text-slate-500 mt-1">
+      Date: {{ today|date:"M d, Y" }}
+    </p>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <p class="text-sm text-slate-500">
+        Total Employees Logged Today
+      </p>
+      <p class="text-3xl font-bold text-slate-900 mt-2">
+        {{ total_logged_in }}
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <p class="text-sm text-slate-500">
+        Total PT Hours Today
+      </p>
+      <p class="text-3xl font-bold text-slate-900 mt-2">
+        {{ total_hours_today }}
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Employee Table -->
+  <div class="bg-white rounded-xl shadow overflow-hidden">
+
+    <div class="px-5 py-4 border-b">
+      <h2 class="text-lg font-semibold text-slate-800">
+        Employee-wise PT Hours
+      </h2>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-100">
+          <tr>
+            <th class="px-5 py-3 text-left font-medium text-slate-600">
+              Employee
+            </th>
+            <th class="px-5 py-3 text-left font-medium text-slate-600">
+              Total PT Hours (Today)
+            </th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y">
+          {% for row in attendance_summary %}
+          <tr class="hover:bg-slate-50">
+            <td class="px-5 py-3">
+              {{ row.employee.first_name }} {{ row.employee.last_name }}
+            </td>
+            <td class="px-5 py-3 font-medium">
+              {{ row.pt_hours }}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="2" class="px-5 py-4 text-center text-slate-500">
+              No PT data available
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

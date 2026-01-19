@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>HRMS</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1e293b">
+
+    <!-- PWA -->
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-slate-100 min-h-screen flex flex-col">
+
+{% if user.is_authenticated %}
+<header class="bg-slate-900 text-white shadow">
+    <nav class="flex gap-4 px-4 py-3 overflow-x-auto whitespace-nowrap">
+        {% for item in menu_items %}
+            <a
+              href="{{ item.url }}"
+              class="flex items-center gap-1 text-sm px-3 py-1 rounded hover:bg-slate-700 transition"
+            >
+              <span>{{ item.icon }}</span>
+              <span>{{ item.label }}</span>
+            </a>
+        {% endfor %}
+    </nav>
+</header>
+{% endif %}
+
+<main class="flex-1 p-4">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- Install Button -->
+<button
+  id="installBtn"
+  class="hidden fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-2 rounded-full shadow-lg hover:bg-slate-800 transition"
+>
+  📲 Install HRMS
+</button>
+
+<!-- Service Worker -->
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("{% static 'sw.js' %}");
+}
+</script>
+
+<!-- PWA Install Logic -->
+<script>
+let deferredPrompt;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById("installBtn").classList.remove("hidden");
+});
+
+document.getElementById("installBtn").addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    document.getElementById("installBtn").classList.add("hidden");
+});
+</script>
+
+</body>
+</html>
